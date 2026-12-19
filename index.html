@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#070a1c">
+<title>디어스 (Dearth) 3D</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="gl" aria-label="디어스 3D 행성 화면"></canvas>
+
+<div id="top">
+  <div id="topRow">
+    <div id="brand" class="glass">
+      <span class="brand-orb" aria-hidden="true"></span>
+      <div class="brand-txt">
+        <h1>디어스</h1>
+        <p>Dearth · 작은 행성 키우기</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button id="btnGlb" class="pill-btn glass" type="button" aria-label="행성을 GLB 3D 파일로 저장">⬇ GLB 저장</button>
+      <button id="btnReset" class="pill-btn glass" type="button" aria-label="테라포밍 상태를 처음으로 되돌리기">↺ 초기화</button>
+    </div>
+  </div>
+
+  <section id="statusCard" class="glass" aria-live="polite">
+    <div class="stage-line">
+      <b id="stageEn">Dearth</b>
+      <span id="stageKr">결핍</span>
+      <span id="stagePct">0%</span>
+    </div>
+    <div class="bar"><i id="barFill"></i></div>
+    <p id="stageSub">메마른 땅에 첫 숨을 불어넣어 보세요</p>
+  </section>
+
+  <button id="btnView" class="view-btn" type="button">🚶 표면 착륙</button>
+  <div id="hint" class="hint">행성을 끌어 돌리고 · 빈 땅을 콕 눌러 나무를 심어요</div>
+</div>
+
+<nav id="dock" class="glass" aria-label="테라포밍 액션">
+  <button class="act" data-act="water" type="button">
+    <span class="act-ic">💧</span>
+    <span class="act-name">물 채우기</span>
+    <span class="pips" data-max="4"><i></i><i></i><i></i><i></i></span>
+  </button>
+  <button class="act" data-act="green" type="button">
+    <span class="act-ic">🌱</span>
+    <span class="act-name">생명 심기</span>
+    <span class="pips" data-max="4"><i></i><i></i><i></i><i></i></span>
+  </button>
+  <button class="act" data-act="artifact" type="button">
+    <span class="act-ic">✨</span>
+    <span class="act-name">아티팩트</span>
+    <span class="pips" data-max="3"><i></i><i></i><i></i></span>
+  </button>
+  <button class="act" data-act="clouds" type="button">
+    <span class="act-ic">☁️</span>
+    <span class="act-name">대기·구름</span>
+    <span class="pips" data-max="3"><i></i><i></i><i></i></span>
+  </button>
+</nav>
+
+<div id="joyWrap" aria-hidden="true">
+  <div id="joyBase"><div id="joyKnob"></div></div>
+</div>
+
+<div id="toast" class="toast" role="status"></div>
+
+<script src="lib/three.min.js"></script>
+<script src="lib/GLTFExporter.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
